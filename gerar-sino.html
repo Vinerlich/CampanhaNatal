@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gerar sinos-natal.wav</title>
+</head>
+<body style="font-family: sans-serif; background: #12121a; color: #fff; padding: 40px;">
+  <h2>Gerador de Som Festivo Contínuo (.wav)</h2>
+  <p>Clique no botão abaixo para baixar o novo <strong>sinos-natal.wav</strong> e coloque-o em <code>img/sinos-natal.wav</code>.</p>
+  <button id="btn-baixar" style="padding: 12px 20px; font-size: 16px; cursor: pointer;">
+    🔔 Baixar novo sinos-natal.wav
+  </button>
+
+  <script>
+    document.getElementById('btn-baixar').addEventListener('click', () => {
+      const sampleRate = 22050;
+      const loopDuration = 3.6; // 3,6s com fluxo contínuo e encadeado
+      const numSamples = Math.floor(sampleRate * loopDuration);
+      const samples = new Float32Array(numSamples);
+
+      // Sequência contínua e encadeada (espaços curtos e caudas sobrepostas)
+      const hits = [
+        { t: 0.00, f: 523.25, amp: 0.12, decay: 4.5 },  // C5
+        { t: 0.30, f: 659.25, amp: 0.11, decay: 4.5 },  // E5
+        { t: 0.60, f: 783.99, amp: 0.11, decay: 4.5 },  // G5
+        { t: 0.90, f: 659.25, amp: 0.10, decay: 4.8 },  // E5
+        { t: 1.20, f: 880.00, amp: 0.11, decay: 4.5 },  // A5
+        { t: 1.50, f: 783.99, amp: 0.10, decay: 4.8 },  // G5
+        { t: 1.80, f: 659.25, amp: 0.11, decay: 4.5 },  // E5
+        { t: 2.10, f: 587.33, amp: 0.10, decay: 4.8 },  // D5
+        { t: 2.40, f: 659.25, amp: 0.11, decay: 4.5 },  // E5
+        { t: 2.70, f: 783.99, amp: 0.11, decay: 4.5 },  // G5
+        { t: 3.00, f: 880.00, amp: 0.10, decay: 4.8 },  // A5
+        { t: 3.30, f: 783.99, amp: 0.10, decay: 5.0 }   // G5 (emenda suave no 3.60 -> 0.00)
+      ];
+
+      for (let i = 0; i < numSamples; i++) {
+        const time = i / sampleRate;
+        let val = 0;
+
+        for (const h of hits) {
+          for (const offset of [-loopDuration, 0, loopDuration]) {
+            const dt = time - (h.t + offset);
+            if (dt >= 0 && dt < 1.1) {
+              // Ataque macio para não dar estalo seco entre notas
+              const attack = Math.min(1, dt / 0.02);
+              const decay = Math.exp(-dt * h.decay);
+              const env = attack * decay;
+
+              const tone =
+                Math.sin(2 * Math.PI * h.f * dt) * 0.76 +
+                Math.sin(2 * Math.PI * (h.f * 2) * dt) * 0.17 +
+                Math.sin(2 * Math.PI * (h.f * 3) * dt) * 0.07;
+
+              val += tone * env * h.amp;
+            }
+          }
+        }
+
+        samples[i] = Math.max(-0.85, Math.min(0.85, val));
+      }
+
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      function writeString(offset, str) {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      }
+
+      writeString(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeString(8, 'WAVE');
+      writeString(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeString(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      let offset = 44;
+      for (let i = 0; i < numSamples; i++) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        offset += 2;
+      }
+
+      const blob = new Blob([buffer], { type: 'audio/wav' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sinos-natal.wav';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feliz Natal &amp; 2027 | CEU Heliópolis + AvançaTech</title>
+    <meta name="description"
+        content="Celebrando o Natal, a união da comunidade do CEU Heliópolis e o futuro tecnológico com o AvançaTech." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+    <!-- Grade tecnológica + Canvas de rede de átomos e neve natalina -->
+    <div class="cyber-grid" aria-hidden="true"></div>
+    <canvas id="network-canvas" aria-hidden="true"></canvas>
+
+    <!-- Guirlanda / fio de luzes de Natal no topo -->
+    <div class="festive-garland" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="brand-lockup" aria-label="CEU Heliópolis e AvançaTech">
+                <div class="brand-item">
+                    <img src="./img/logo ceu_helipa.jpg" alt="CEU Heliópolis" class="brand-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                    <span class="brand-wordmark gold-mark">CEU Heliópolis</span>
+                </div>
+
+                <span class="brand-sep" aria-hidden="true">×</span>
+
+                <div class="brand-item">
+                    <img src="./img/logo-avanca-tech-branco.png" alt="AvançaTech" class="brand-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                    <span class="brand-wordmark cyan-mark">Avança<span>Tech</span></span>
+                </div>
+            </div>
+
+            <nav class="nav-links" aria-label="Navegação principal">
+                <a href="#jornada">Nossa Jornada</a>
+                <a href="#foco-2027">2027 em Foco</a>
+                <a href="#mural" class="btn-nav">Deixar meu Desejo</a>
+            </nav>
+
+            <button id="sound-toggle" class="sound-btn" aria-label="Ativar ou desativar sinos de Natal"
+                title="Ativar sinos de Natal">
+                <span id="sound-icon">🔇</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text reveal">
+                    <div class="eyebrow">
+                        <span class="pulse-dot"></span>
+                        🎄 Noite de Natal &amp; Conexão 2027 • CEU Heliópolis + AvançaTech
+                    </div>
+                    <h1>
+                        Onde o <span class="text-gold">calor do Natal</span> e da comunidade ilumina o <span
+                            class="text-cyan">futuro digital</span>.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Neste fim de ano, celebramos o abraço que aquece o <strong>CEU Heliópolis</strong> e cada ideia,
+                        código e sonho que conecta pessoas e tecnologia no <strong>AvançaTech</strong>.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#mural" class="btn btn-primary">Acender meu desejo de Natal ✨</a>
+                        <a href="#foco-2027" class="btn btn-secondary">Criar Cartão Natalino 2027 🎁</a>
+                    </div>
+                </div>
+
+                <!-- Card Contador Regressivo -->
+                <div class="countdown-card festive-card reveal">
+                    <div class="card-header">
+                        <div class="hud-meta">
+                            <span class="tag-year">🎄 Rumo a 2027</span>
+                            <span class="hud-code">✨ Boas Festas</span>
+                        </div>
+                        <p>Celebrando o presente em família e preparando os próximos passos para 2027:</p>
+                    </div>
+                    <div class="countdown-grid" id="countdown">
+                        <div class="time-box">
+                            <span id="days" class="time-value">00</span>
+                            <span class="time-label">Dias</span>
+                        </div>
+                        <div class="time-box">
+                            <span id="hours" class="time-value">00</span>
+                            <span class="time-label">Horas</span>
+                        </div>
+                        <div class="time-box">
+                            <span id="minutes" class="time-value">00</span>
+                            <span class="time-label">Min</span>
+                        </div>
+                        <div class="time-box">
+                            <span id="seconds" class="time-value text-gold">00</span>
+                            <span class="time-label">Seg</span>
+                        </div>
+                    </div>
+                    <div class="card-footer-note">
+                        🎅 Feliz Natal, Heliópolis! Que nunca falte afeto, luz e união.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 1: NOSSA JORNADA ==================== -->
+        <section id="jornada" class="section-jornada">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">🎄 Natal &amp; Rede Viva • Indivíduo, Comunidade e Tecnologia</span>
+                    <h2>Aconchego que abraça, tecnologia que conecta</h2>
+                    <p>
+                        No Natal a mesa fica mais cheia de afeto. Quando cada pessoa do CEU Heliópolis se conecta à
+                        comunidade e à tecnologia, o futuro ganha calor humano.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+                    <article class="pillar-card warm-card reveal">
+                        <div class="pillar-top">
+                            <div class="pillar-icon ruby-gold-glow">🎄</div>
+                            <span class="card-tag">✨ Indivíduo</span>
+                        </div>
+                        <h3>Abraço &amp; Aconchego</h3>
+                        <p>
+                            Cada estudante, família e educador traz uma história única. No CEU Heliópolis, o acolhimento
+                            transforma encontros em pertencimento.
+                        </p>
+                    </article>
+
+                    <article class="pillar-card tech-card reveal">
+                        <div class="pillar-top">
+                            <div class="pillar-icon cyan-glow">⚡</div>
+                            <span class="card-tag">❄️ Tecnologia</span>
+                        </div>
+                        <h3>Rede que Abre Caminhos</h3>
+                        <p>
+                            Com o AvançaTech, o aprendizado tecnológico vira ponte para criar, resolver problemas reais
+                            e construir autonomia no mundo digital.
+                        </p>
+                    </article>
+
+                    <article class="pillar-card emerald-card reveal">
+                        <div class="pillar-top">
+                            <div class="pillar-icon emerald-glow">🕯️</div>
+                            <span class="card-tag">🎁 Comunidade</span>
+                        </div>
+                        <h3>Luz que se Multiplica</h3>
+                        <p>
+                            Como as luzes natalinas na janela, o que é compartilhado em comunidade ilumina o bairro
+                            inteiro e inspira quem vem depois.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 2: 2027 EM FOCO ==================== -->
+        <section id="foco-2027" class="section-foco">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">🎁 Cartão de Boas Festas &amp; Metas 2027</span>
+                    <h2>O que vamos construir em 2027</h2>
+                    <p>
+                        Leve o espírito de Natal para o novo ano e gere seu <strong>Cartão Postal 2027</strong> para
+                        mandar no grupo da família, da turma ou nos Stories!
+                    </p>
+                </div>
+
+                <div class="foco-grid reveal">
+                    <div class="roadmap-list">
+                        <div class="roadmap-item">
+                            <span class="roadmap-step">🎄</span>
+                            <div>
+                                <h3>Projetos com Propósito Real</h3>
+                                <p>Ideias nascidas em Heliópolis virando sites, sistemas e soluções que ajudam pessoas
+                                    de verdade.</p>
+                            </div>
+                        </div>
+
+                        <div class="roadmap-item">
+                            <span class="roadmap-step">✨</span>
+                            <div>
+                                <h3>Troca, Mentoria e Oportunidades</h3>
+                                <p>Caminhada conjunta para fortalecer portfólios, confiança e novas portas na área de
+                                    tecnologia.</p>
+                            </div>
+                        </div>
+
+                        <div class="roadmap-item">
+                            <span class="roadmap-step">🌟</span>
+                            <div>
+                                <h3>Cultura, Afeto e Inovação</h3>
+                                <p>Um 2027 onde o avanço digital caminhe lado a lado com o respeito e a força da nossa
+                                    comunidade.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="postcard-studio festive-card">
+                        <div class="studio-controls">
+                            <h3>🎁 Crie seu Cartão de Natal &amp; 2027</h3>
+
+                            <div class="input-group">
+                                <label for="card-name">Seu nome</label>
+                                <input type="text" id="card-name" placeholder="Digite seu nome..." maxlength="28" />
+                            </div>
+
+                            <div class="input-group">
+                                <label for="card-theme">Estilo do cartão</label>
+                                <select id="card-theme">
+                                    <option value="natal">🎄 Natal Aconchegante (Pinheiros, Dourado &amp; Rubi)</option>
+                                    <option value="futuro">⚡ Natal Tech (Árvore de Luzes &amp; Circuitos)</option>
+                                    <option value="anonovo">🎆 Ano Novo 2027 (Fogos de Artifício)</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="card-vibe">Mensagem especial</label>
+                                <select id="card-vibe">
+                                    <option value="natal">🎄 "Feliz Natal! Que nunca falte abraço, luz e união em
+                                        Heliópolis."</option>
+                                    <option value="futuro">✨ "Neste Natal, que nossa rede conecte corações e ilumine
+                                        novos caminhos!"</option>
+                                    <option value="conquista">🕯️ "Que a paz do Natal renove a esperança e traga boas
+                                        notícias!"</option>
+                                    <option value="anonovo">🎆 "Que 2027 chegue com novos projetos, saúde e muita
+                                        conexão para todos!"</option>
+                                </select>
+                            </div>
+
+                            <button type="button" id="download-card-btn" class="btn btn-primary btn-full">
+                                Baixar Cartão ⬇️
+                            </button>
+                        </div>
+
+                        <div class="canvas-preview-wrap">
+                            <canvas id="postcard-canvas" width="540" height="540"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 3: MURAL INTERATIVO DE DESEJOS ==================== -->
+        <section id="mural" class="section-mural">
+            <div class="container">
+                <div class="mural-wrapper festive-card reveal">
+                    <div class="mural-intro">
+                        <span class="section-kicker">🕯️ Acenda uma luz no mural</span>
+                        <h2>Mural de Natal &amp; Desejos 2027</h2>
+                        <p>
+                            Deixe um abraço em forma de mensagem para este Natal ou escreva o seu desejo para 2027. Cada
+                            recado acende uma nova luz aqui.
+                        </p>
+
+                        <form id="wish-form" class="wish-form">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="wish-name">Seu nome ou apelido</label>
+                                    <input type="text" id="wish-name" placeholder="Ex: Viviane, Família CEU..."
+                                        maxlength="32" required />
+                                </div>
+                                <div class="input-group">
+                                    <label for="wish-tag">Categoria</label>
+                                    <select id="wish-tag">
+                                        <option value="Feliz Natal">🎄 Feliz Natal</option>
+                                        <option value="Desejo 2027">✨ Desejo 2027</option>
+                                        <option value="Gratidão">🕯️ Gratidão</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="wish-message">Sua mensagem</label>
+                                <textarea id="wish-message" rows="3"
+                                    placeholder="Escreva aqui seus votos de Natal ou metas para 2027..." maxlength="160"
+                                    required></textarea>
+                                <span class="char-counter"><span id="char-count">0</span>/160</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">
+                                Acender Luz no Mural 🎄
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="mural-board-container">
+                        <div class="board-header">
+                            <span>Luzes acesas (<strong id="wish-total">0</strong>)</span>
+                            <span class="live-indicator">✨ Mural ativo</span>
+                        </div>
+                        <div id="wishes-grid" class="wishes-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="footer-brand-logos" aria-label="CEU Heliópolis e AvançaTech">
+                    <img src="./img/logo ceu_helipa.jpg" alt="CEU Heliópolis" class="footer-main-logo"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                    <span class="brand-wordmark gold-mark">CEU Heliópolis</span>
+
+                    <span class="brand-sep" aria-hidden="true">×</span>
+
+                    <img src="./img/logo-avanca-tech-branco.png" alt="AvançaTech"
+                        class="footer-main-logo footer-tech-logo"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                    <span class="brand-wordmark cyan-mark">Avança<span>Tech</span></span>
+                </div>
+                <p>Um Natal acolhedor e um 2027 conectado para toda a nossa comunidade.</p>
+            </div>
+
+            <div class="footer-partners">
+                <img src="./img/Logo-CEUs.png" alt="CEU - Centro Educacional Unificado" class="partner-logo"
+                    onerror="this.style.display='none'" />
+                <img src="./img/logo-fundacao-paulistana.png" alt="Fundação Paulistana" class="partner-logo light-pill"
+                    onerror="this.style.display='none'" />
+                <img src="./img/LOGO_PREFEITURADESAOPAULO_VERTICAL_COLORIDO_PARAFUNDOESCURO_PT.png"
+                    alt="Prefeitura de São Paulo" class="partner-logo dark-bg" onerror="this.style.display='none'" />
+            </div>
+
+            <div class="footer-author">
+                Desenvolvido por <strong>Viviane Nerlich</strong> • <span>2026</span> ✨
+            </div>
+        </div>
+    </footer>
+
+    <!-- Seta sutil para voltar ao topo -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">
+        ↑
+    </button>
+
+    <!-- Notificação suave (Toast) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
